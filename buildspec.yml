@@ -5,9 +5,15 @@ phases:
     runtime-versions:
       nodejs: 18
     commands:
-      - npm install
+      - echo "Checking node and npm versions..."
+      - node -v
+      - npm -v
+      - echo "Installing dependencies..."
+      - npm ci --legacy-peer-deps
+
   build:
     commands:
+      - echo "Building the React application..."
       - npm run build
 
 artifacts:
